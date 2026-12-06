@@ -25,7 +25,7 @@ const getProducts = async (): Promise<CartItemType[]> =>
 
 function App() {
   const [cartOpen, setCartOpen] = useState(false);
-  const [cartItems, setCartItems] = useState([] as CartItemType[]);
+  const [cartItems, setCartItems] = useState<CartItemType[]>([]);
 
   const { data, isLoading, error } = useQuery<CartItemType[]>(
     "products",
@@ -51,14 +51,14 @@ function App() {
 
   const handleRemoveFromCart = (id: number) => {
     setCartItems((prev) =>
-      prev.reduce((acc, item) => {
+      prev.reduce<CartItemType[]>((acc, item) => {
         if (item.id === id) {
           if (item.amount === 1) return acc;
           return [...acc, { ...item, amount: item.amount - 1 }];
         } else {
           return [...acc, item];
         }
-      }, [] as CartItemType[])
+      }, [])
     );
   };
 
